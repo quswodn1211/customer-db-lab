@@ -1,0 +1,17 @@
+{
+  "build": {
+    "preview": {
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "node": "24.21.0"
+    },
+    "production": {
+      "android": {
+        "buildType": "app-bundle"
+      },
+      "node": "24.21.0"
+    }
+  }
+}

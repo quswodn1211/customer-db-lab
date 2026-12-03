@@ -1,0 +1,9 @@
+node_modules
+.expo
+dist*
+server/data
+server/config.local.json
+deploy/data
+deploy/.env
+.env*
+*.zip

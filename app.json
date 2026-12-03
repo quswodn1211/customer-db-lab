@@ -1,0 +1,31 @@
+{
+  "expo": {
+    "name": "커스텀 앱 스튜디오",
+    "slug": "custom-app-studio",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "light",
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "앱에 사용할 이미지를 선택합니다.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-navigation-bar",
+        {
+          "hidden": true
+        }
+      ]
+    ],
+    "android": {
+      "package": "com.comteuk.customappstudio"
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}

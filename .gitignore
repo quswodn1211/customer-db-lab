@@ -1,0 +1,10 @@
+node_modules/
+.expo/
+dist/
+dist-sdk58/
+.env*
+*.log
+server/config.local.json
+server/data/
+deploy/data/
+deploy/.env

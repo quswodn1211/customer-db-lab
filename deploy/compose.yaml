@@ -1,0 +1,57 @@
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    init: true
+    environment:
+      PRIVACY_DATE: ${PRIVACY_DATE:-}
+      PRIVACY_OPERATOR: ${PRIVACY_OPERATOR:-}
+      PRIVACY_CONTACT: ${PRIVACY_CONTACT:-}
+      PRIVACY_HOSTING: ${PRIVACY_HOSTING:-}
+      PRIVACY_PAYMENT: ${PRIVACY_PAYMENT:-}
+      PRIVACY_BACKUPS: ${PRIVACY_BACKUPS:-}
+      PRIVACY_AI_RECIPIENT: ${PRIVACY_AI_RECIPIENT:-}
+      PRIVACY_AI_COUNTRIES: ${PRIVACY_AI_COUNTRIES:-}
+      PRIVACY_AI_RETENTION: ${PRIVACY_AI_RETENTION:-}
+      PUBLIC_BASE_URL: https://${APP_DOMAIN:?Set APP_DOMAIN}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+      OPENAI_MODELS: ${OPENAI_MODELS:-}
+      BILLING_MODE: ${BILLING_MODE:-disabled}
+      TOSS_CLIENT_KEY: ${TOSS_CLIENT_KEY:-}
+      TOSS_SECRET_KEY: ${TOSS_SECRET_KEY:-}
+    volumes:
+      - ../server/config.local.json:/config/config.local.json:ro
+      - ./data:/data
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+    security_opt:
+      - no-new-privileges:true
+  proxy:
+    image: caddy:2
+    restart: unless-stopped
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:?Set APP_DOMAIN}
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      app:
+        condition: service_healthy
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+volumes:
+  caddy_data:
+  caddy_config:
